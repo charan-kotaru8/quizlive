@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Credit Card Approval Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Credit Card Approval Prediction</h1>
+    <p class="lead">
+      Predict whether a credit card application is <b>Approved</b> or <b>Rejected</b> using a trained ML model.
+      The model selection prioritizes performance on the <b>Rejected</b> (minority / high-risk) class.
+    </p>
+
+    <div class="actions">
+      <a class="btn" href="{{ url_for('predict_form') }}">Predict for an applicant</a>
+      <a class="btn secondary" href="{{ url_for('history') }}">Prediction history</a>
+    </div>
+
+    <div class="card">
+      <h3>How to use</h3>
+      <ol>
+        <li>Open the prediction form</li>
+        <li>Enter the applicant details</li>
+        <li>Get an immediate decision and confidence</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>
+

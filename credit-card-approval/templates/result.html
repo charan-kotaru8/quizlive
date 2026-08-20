@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Prediction Result</h1>
+
+    <div class="card">
+      <div class="result">
+        <div class="result-label {{ 'approved' if result.label=='Approved' else 'rejected' }}">
+          <b>{{ result.label }}</b>
+        </div>
+        <div class="result-sub">
+          Probabilities: Approved={{ '%.4f'|format(result.prob_approved) }} | Rejected={{ '%.4f'|format(result.prob_rejected) }}
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="{{ url_for('predict_form') }}">Predict another applicant</a>
+      <a class="btn secondary" href="{{ url_for('history') }}">View history</a>
+    </div>
+  </div>
+</body>
+</html>
+

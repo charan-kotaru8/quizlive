@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Applicant Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Applicant Prediction</h1>
+    <p class="muted">Enter the applicant’s profile details.</p>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form class="form" method="post" action="{{ url_for('predict') }}">
+      {% for field in metadata['form_order'] %}
+        <div class="field">
+          <label>{{ metadata['labels'][field] }}</label>
+
+          {% if field in metadata['categoricals'] %}
+            <select name="{{ field }}" required>
+              <option value="">Select...</option>
+              {% for opt in metadata['categories'][field] %}
+                <option value="{{ opt }}" {% if form and form.get(field)==opt %}selected{% endif %}>{{ opt }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <input
+              type="number"
+              step="any"
+              name="{{ field }}"
+              required
+              value="{% if form %}{{ form.get(field, '') }}{% endif %}">
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button class="btn" type="submit">Predict</button>
+      <a class="btn secondary" href="{{ url_for('home') }}">Back</a>
+    </form>
+  </div>
+</body>
+</html>
+

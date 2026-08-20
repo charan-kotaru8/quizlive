@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Prediction History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Prediction History</h1>
+    <p class="muted">Most recent predictions (local to this server instance).</p>
+
+    {% if history|length == 0 %}
+      <div class="card">No predictions yet.</div>
+    {% else %}
+      {% for item in history %}
+        <div class="card">
+          <div class="row">
+            <div class="pill {{ 'approved' if item.result.label=='Approved' else 'rejected' }}">{{ item.result.label }}</div>
+            <div class="small">Approved={{ '%.4f'|format(item.result.prob_approved) }} Rejected={{ '%.4f'|format(item.result.prob_rejected) }}</div>
+          </div>
+          <pre class="pre">{{ item.record | tojson(indent=2) }}</pre>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="actions">
+      <a class="btn" href="{{ url_for('predict_form') }}">New prediction</a>
+      <a class="btn secondary" href="{{ url_for('home') }}">Home</a>
+    </div>
+  </div>
+</body>
+</html>
+
