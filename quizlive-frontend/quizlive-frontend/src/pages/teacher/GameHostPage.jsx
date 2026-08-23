@@ -348,7 +348,7 @@ export default function GameHostPage() {
         {/* ── Sidebar leaderboard ─────────────────────────────────────────────── */}
         <div style={{ width: 300, flexShrink: 0, padding: '1.5rem 1.5rem 1.5rem 0',
           display: 'flex', flexDirection: 'column' }}>
-          <Leaderboard rankings={game.leaderboard} title="🏆 Live Scores" compact />
+          <Leaderboard players={game.leaderboard} title="🏆 Live Scores" />
         </div>
       </div>
     </div>
